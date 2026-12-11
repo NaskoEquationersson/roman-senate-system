@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YEALMUN'26 — The Roman Senate</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=Newsreader:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#4b0082;--pd:#2e0052;--go:#e9c176;--gd:#775a19;--bg:#fafaf5;--st:#dadad5;--tx:#1a1c19;--mu:#4c4451;--er:#93000a}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg) radial-gradient(circle at 20% 0,#fff 0,transparent 50%);color:var(--tx);font:17px/1.5 Newsreader,Georgia,serif;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3,h4,.cap{font-family:'Noto Serif',Georgia,serif;margin:0}
+h3{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--pd);padding-bottom:8px;margin-bottom:12px;border-bottom:2px groove var(--st)}
+.wrap{max-width:1280px;margin:0 auto;padding:16px}
+header{background:var(--pd);color:#fff;border-bottom:4px solid var(--go);position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:center;gap:12px;padding:10px 16px}
+header h1{font-size:17px;letter-spacing:.08em;flex:1;text-transform:uppercase}
+header .who{font-size:14px;opacity:.85;text-align:right}
+nav{display:flex;gap:4px}
+nav button{background:none;border:0;color:#e9d9ff;font:700 13px 'Noto Serif',serif;letter-spacing:.1em;text-transform:uppercase;padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent}
+nav button.on{color:#fff;border-color:var(--go)}
+.card{background:#fff;border:1px solid var(--st);box-shadow:3px 3px 0 var(--st),-1px -1px 0 #fff;padding:16px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.clock{font:700 28px 'Noto Serif',serif;color:var(--pu);letter-spacing:.04em}
+iframe{width:100%;height:62vh;min-height:320px;border:1px solid var(--st);background:#eee}
+.btn{font:700 14px 'Noto Serif',serif;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;border:2px solid var(--pu);background:none;color:var(--pu);cursor:pointer}
+.btn.gold{background:linear-gradient(135deg,#fed488,#e9c176 50%,#c9a24a);border-color:var(--gd);color:#2b2b2b;box-shadow:2px 2px 0 var(--gd)}
+.btn.red{border-color:var(--er);color:var(--er)}.btn.sm{padding:5px 10px;font-size:12px}
+input,select,textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid #bbb;background:#f4f4ef;box-shadow:inset 1px 2px 4px rgba(46,0,82,.15);border-radius:0}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gd);box-shadow:0 0 0 3px rgba(233,193,118,.5)}
+label{display:block;font:700 12px 'Noto Serif',serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin:10px 0 4px}
+.chip{display:inline-block;font:700 11px 'Noto Serif',serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;padding:2px 10px;border-radius:99px;background:radial-gradient(circle at 35% 35%,#93000a,var(--pu))}
+.chip.Optimates{background:radial-gradient(circle at 35% 35%,#c0392b,#6d0d0d)}.chip.Populares{background:radial-gradient(circle at 35% 35%,#7b41b3,var(--pd))}.chip.Neutral{background:radial-gradient(circle at 35% 35%,#999,#444)}
+.chip.go{background:linear-gradient(135deg,#fed488,#c9a24a);color:#2b2b2b}
+.item{padding:10px 0;border-bottom:1px dashed var(--st)}.item:last-child{border:0}
+.item small,.mu{color:var(--mu);font-size:14px}.item.urgent{border-left:4px solid var(--er);padding-left:10px}
+.seal{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#93000a,var(--pu));color:var(--go);display:grid;place-items:center;font:700 34px 'Noto Serif',serif;box-shadow:inset 1px 1px 2px rgba(255,255,255,.4),2px 3px 6px rgba(0,0,0,.3);overflow:hidden;flex:none}
+.seal img{width:100%;height:100%;object-fit:cover}.seal.s{width:40px;height:40px;font-size:15px}
+.bar{height:12px;background:#e3e3de;box-shadow:inset 1px 1px 3px rgba(0,0,0,.25);margin:3px 0 10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#c9a24a,#fed488)}
+.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.rc{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--st);background:#fff;cursor:pointer;text-align:left;font:inherit}
+.parch{background:#f3e7c9 linear-gradient(#f8efd6,#efdfb6);border:1px solid #cdb27a;padding:20px;box-shadow:3px 4px 10px rgba(0,0,0,.25);font-family:'Noto Serif',serif}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.tabs2 .btn.on{background:var(--pu);color:#fff}
+#ov{position:fixed;inset:0;background:rgba(30,0,50,.7);display:none;place-items:center;z-index:50;padding:16px}#ov.on{display:grid}
+#ov .parch{max-width:520px;width:100%;border-top:6px solid var(--er)}
+.login{max-width:440px;margin:8vh auto}.login h2{font-size:26px;text-align:center;color:var(--pd);letter-spacing:.08em;text-transform:uppercase}
+.err{color:var(--er);font-weight:700}
+@media(max-width:760px){
+ .grid,.g2{grid-template-columns:1fr}.wrap{padding:12px}
+ nav{position:fixed;bottom:0;left:0;right:0;background:var(--pd);border-top:3px solid var(--go);justify-content:space-around;padding-bottom:env(safe-area-inset-bottom);z-index:30}
+ nav button{flex:1;padding:12px 2px;font-size:11px;letter-spacing:.04em}
+ header h1{font-size:13px}main{padding-bottom:76px}.clock{font-size:21px}iframe{height:55vh}
+}
+</style></head><body>
+<div id="app"></div><div id="ov"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rom=n=>{n=+n;if(!n)return'—';let r='';[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].forEach(([v,s])=>{while(n>=v){r+=s;n-=v}});return r};
+const hm=t=>new Date(t).toLocaleString([],{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'});
+let tok=localStorage.auth,S=null,T='forum',AT='chars',SEL=null,VIEW=null,pend=0,ES;
+const isA=()=>S&&S.role==='admin';
+const nm=id=>id==='admin'?'Magister Simulationis':(S.chars.find(c=>c.id==id)||{}).name||'?';
+const to=t=>t==='all'?'The Senate':[].concat(t).map(nm).join(', ');
+async function api(p,b){const r=await fetch(p,{method:b?'POST':'GET',headers:{'x-auth':tok||'','content-type':'application/json'},body:b?JSON.stringify(b):undefined});if(r.status===401){logout();throw 0}return r.json()}
+const act=async o=>{await api('/api/act',o);await load()};
+function logout(){localStorage.removeItem('auth');tok=null;S=null;ES&&ES.close();loginView()}
+const seal=(c,s)=>`<div class="seal ${s||''}">${c.img?`<img src="${esc(c.img)}" alt="">`:esc(c.name.split(' ').filter(w=>/^[A-Z]/.test(w)).slice(-1)[0]?.[0]||c.name[0])}</div>`;
+
+async function loginView(){
+  const r=await (await fetch('/api/roster')).json();
+  $('#app').innerHTML=`<div class="wrap"><form class="card login" data-f="login">
+  <h2>${esc(r.title)}</h2><p style="text-align:center;font-style:italic" class="mu">Present yourself to the Curia, Senator.</p>
+  <label>Who are you?</label><select name="id"><option value="admin">⚜ Magister Simulationis (Admin)</option>
+  ${r.chars.map(c=>`<option value="${c.id}">${esc(c.name)} — ${c.faction}</option>`).join('')}</select>
+  <label>Access token</label><input name="token" autocomplete="off" autocapitalize="off" required>
+  <p class="err" id="le"></p><button class="btn gold" style="width:100%">Enter the Curia</button></form></div>`;
+}
+async function start(){
+  if(!tok)return loginView();
+  try{await load()}catch{return}
+  ES=new EventSource('/api/events?a='+tok);ES.onmessage=()=>load();
+  setInterval(()=>tok&&load().catch(()=>{}),30000);
+}
+async function load(){S=await api('/api/state');off=S.now-Date.now();if(S.role==='admin'&&!SEL)SEL=S.chars[0]?.id;render();alerts()}
+function alerts(){
+  const mx=Math.max(0,...S.feed.map(f=>f.id),...S.msgs.map(m=>m.id));
+  if(localStorage.seen==null){localStorage.seen=mx;return}
+  const c=[...S.feed.filter(f=>f.urgent).map(f=>({id:f.id,t:f.title,b:f.body,w:'Incoming Dispatch'})),
+    ...S.msgs.filter(m=>m.urg==='statim'&&m.from!==S.role).map(m=>({id:m.id,t:m.subj||'Message',b:m.body,w:'Statim — from '+nm(m.from)}))]
+    .filter(x=>x.id>+localStorage.seen).sort((a,b)=>b.id-a.id)[0];
+  if(c){$('#ov').innerHTML=`<div class="parch"><span class="chip">${esc(c.w)}</span><h2 style="margin:10px 0">${esc(c.t)}</h2><p>${esc(c.b)}</p><button class="btn gold" data-a="dismiss" data-v="${c.id}">Received</button></div>`;$('#ov').classList.add('on')}
+}
+function render(){
+  if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){pend=1;return}
+  const tabs=[['forum','Forum'],['dossier','Dossier'],['msgs','Dispatches'+(U()?' ('+U()+')':'')],['senate','Votes']].concat(isA()?[['admin','Admin']]:[]);
+  const v={forum,dossier,msgs,senate,admin}[T]();
+  $('#app').innerHTML=`<header><div class="wrap"><h1>⚜ ${esc(S.title)}</h1><nav>${tabs.map(([k,l])=>`<button class="${T===k?'on':''}" data-a="tab" data-v="${k}">${l}</button>`).join('')}</nav>
+  <div class="who">${isA()?'Magister':esc(S.me?.name||'')}<br><a href="#" data-a="logout" style="color:var(--go)">Leave</a></div></div></header><main class="wrap">${v}</main>`;
+}
+addEventListener('focusout',()=>setTimeout(()=>{if(pend&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){pend=0;S&&render()}},100));
+
+const feedItem=(f,del)=>`<div class="item ${f.urgent?'urgent':''}"><small>${hm(f.t)} ${f.urgent?'<span class="chip">Urgent</span>':''} ${f.kind==='vote'?'<span class="chip go">Senate</span>':''} ${f.conf?'<span class="chip">Confidential</span>':''}</small>
+  <div><b>${esc(f.title)}</b></div><div>${esc(f.body)}</div>${del&&isA()?`<a href="#" data-a="delFeed" data-v="${f.id}" class="mu">remove</a>`:''}</div>`;
+const MO=['Ianuarius','Februarius','Martius','Aprilis','Maius','Iunius','Quintilis','Sextilis','September','October','November','December'];
+const LBL={pv:'Present & voting',p:'Present',a:'Absent'};
+function forum(){
+  const R=S.session.roll,cn=k=>S.chars.filter(c=>R[c.id]===k).length;
+  return`<div class="grid"><div>
+  <div class="card"><h3>Tempus</h3><div class="clock">${esc(S.clock)}</div>${isA()?`<p class="row">${[[-1,'−1 day'],[1,'+1 day'],[7,'+1 week'],[30,'+1 month'],[365,'+1 year']].map(([n,l])=>`<button class="btn sm" data-a="nudge" data-v="${n}">${l}</button>`).join('')}</p>
+  <form data-f="setDate" class="row"><input name="y" type="number" min="1" placeholder="BC year" style="width:100px" required><select name="m" style="width:auto">${MO.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select><input name="d" type="number" min="1" max="31" value="1" style="width:70px"><button class="btn sm gold">Set date</button></form>`:''}</div>
+  <div class="card"><h3>${esc(S.session.name)} — roll call</h3><p>Present &amp; voting <b>${rom(cn('pv'))}</b> · Present <b>${rom(cn('p'))}</b> · Absent <b>${rom(cn('a'))}</b>${!isA()&&R[S.role]?` · You: <span class="chip go">${LBL[R[S.role]]}</span>`:''}</p></div>
+  <div class="card"><h3>HistoAtlas</h3><iframe src="${esc(S.atlas)}" allowfullscreen></iframe>
+  <p class="mu">If the map stays blank, the atlas blocks embedding — <a href="${esc(S.atlas)}" target="_blank" rel="noopener">open it in a new tab ↗</a></p></div></div>
+  <div class="card"><h3>Acta Diurna</h3>${S.feed.map(f=>feedItem(f,1)).join('')||'<p class="mu">The forum is quiet.</p>'}</div></div>`}
+
+function dossier(){
+  const id=VIEW||(isA()?null:S.me.id),c=S.chars.find(c=>c.id==id);
+  let h='';
+  if(c){h=`<div class="card"><div class="row">${seal(c)}<div class="sp"><h2>${esc(c.name)}</h2><div class="mu">${esc(c.title)}</div><span class="chip ${c.faction}">${c.faction}</span></div>
+    ${VIEW?`<button class="btn sm" data-a="view" data-v="">Close</button>`:''}</div><p>${esc(c.bio)}</p>
+    ${c.stats?`<h3>Attributes</h3><div class="g2">${S.statNames.map(k=>`<div><div class="row"><span class="sp">${k}</span><b>${rom(c.stats[k])}</b> <span class="mu">${c.stats[k]}</span></div><div class="bar"><i style="width:${c.stats[k]}%"></i></div></div>`).join('')}</div>`:''}
+    <div class="row"><button class="btn gold" data-a="compose" data-v="${c.id}">Send secret dispatch</button></div></div>`}
+  return h+`<div class="card"><h3>The Senators (${S.chars.length})</h3><div class="roster">${S.chars.map(c=>`<button class="rc" data-a="view" data-v="${c.id}">${seal(c,'s')}<span><b>${esc(c.name)}</b><br><span class="chip ${c.faction}">${c.faction}</span></span></button>`).join('')}</div></div>`}
+
+let off=0,TH=null;const nowS=()=>Date.now()+off,lr=()=>JSON.parse(localStorage.lr||'{}');
+const ST={pending:'Proposed',parked:'Parked',floor:'On the floor',closed:'Closed',rejected:'Rejected'};
+const mm=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`,tmr=e=>`<b class="tm" data-end="${e}"></b>`;
+const tkey=m=>m.to==='all'?'all':[...new Set([m.from,...[].concat(m.to)])].filter(x=>isA()||x!==S.role).sort().join(',');
+const tname=k=>k==='all'?'The Senate (floor)':k.split(',').map(x=>nm(x==='admin'?x:+x)).join(', ');
+function threads(){const th={},R=lr();S.msgs.forEach(m=>{(th[tkey(m)]??={k:tkey(m),l:[]}).l.push(m)});
+  return Object.values(th).map(t=>({...t,u:t.l.filter(m=>m.from!==S.role&&m.at>(R[t.k]||0)&&m.at<=nowS()).length})).sort((a,b)=>b.l.at(-1).at-a.l.at(-1).at)}
+const U=()=>S?threads().reduce((n,t)=>n+t.u,0):0;
+async function dl(){const r=await fetch('/api/report',{headers:{'x-auth':tok}}),u=URL.createObjectURL(await r.blob()),l=document.createElement('a');l.href=u;l.download='senate-report-'+Date.now()+'.md';l.click()}
+setInterval(()=>document.querySelectorAll('.tm').forEach(e=>{const r=Math.round((+e.dataset.end-nowS())/1000);e.textContent=r>0?mm(r):'TIME';e.style.color=r<=0?'var(--er)':''}),1000);
+const SIMPLE={toFloor:1,reject:1,okq:1,rmq:1,next:1,endSp:1,toggle:1,mstart:'mclock',mstop:'mclock',speak:1,roll:1,rollAll:1};
+
+function msgs(){
+  const L=threads(),cur=L.find(t=>t.k===TH),R=lr();
+  if(cur){R[TH]=nowS();localStorage.lr=JSON.stringify(R)}
+  const opts=(isA()?'':'<option value="admin">Magister Simulationis</option>')+'<option value="all">The whole Senate</option>'+['Optimates','Populares','Neutral'].map(f=>`<option value="f:${f}">Whole faction: ${f}</option>`).join('')+S.chars.filter(c=>c.id!=S.role).map(c=>`<option value="${c.id}" ${window.TO==c.id?'selected':''}>${esc(c.name)}</option>`).join('');
+  const tg=TH==='all'?['all']:(TH||'').split(',').filter(x=>x!=='admin'||!isA());
+  const conv=cur?`<div class="card"><div class="row"><h3 class="sp" style="border:0;margin:0">${esc(tname(cur.k))}</h3><button class="btn sm" data-a="th" data-v="">Close</button>${isA()?`<button class="btn sm red" data-a="delThread" data-v="${cur.l.map(m=>m.id).join(',')}">Delete</button>`:''}</div>
+   ${cur.l.map(m=>`<div class="item"><small><b>${esc(nm(m.from))}</b> · ${hm(m.at)} ${m.urg?`<span class="chip ${m.urg==='statim'?'':'go'}">${m.urg}</span>`:''} ${m.at>nowS()?`<span class="chip go">in transit → ${hm(m.at)}</span>`:''}</small>
+   ${m.subj?`<div><b>${esc(m.subj)}</b></div>`:''}<div>${esc(m.body)}</div></div>`).join('')}
+   <form data-f="msg">${tg.map(x=>`<input type="hidden" name="to" value="${esc(x)}">`).join('')}<label>Reply</label><textarea name="body" rows="3" required></textarea>
+   <div class="row"><input name="delay" type="number" min="0" placeholder="Travel delay (min)" style="width:190px"><button class="btn gold">Send</button></div></form></div>`:'';
+  return`<div class="grid"><div>${conv}<div class="card"><h3>Message boxes</h3>${L.map(t=>`<div class="item row" style="cursor:pointer" data-a="th" data-v="${esc(t.k)}"><span class="sp"><b>${esc(tname(t.k))}</b><br><small>${esc((t.l.at(-1).subj||t.l.at(-1).body).slice(0,70))}</small></span>${t.u?`<span class="chip">${t.u} new</span>`:''}</div>`).join('')||'<p class="mu">No dispatches yet.</p>'}</div></div>
+  <form class="card" data-f="msg"><h3>New dispatch</h3><label>To (hold Ctrl/⌘ for several)</label><select name="to" multiple size="6" required>${opts}</select>
+  <label>Urgency</label><select name="urg"><option value="">Ordinary</option><option value="cito">Cito — swift</option><option value="statim">Statim — immediate</option></select>
+  <label>Travel time (minutes before delivery)</label><input name="delay" type="number" min="0" value="0"><label>Subject</label><input name="subj" maxlength="120"><label>Message</label><textarea name="body" rows="5" required></textarea><p></p><button class="btn gold">Seal &amp; send</button></form></div>`}
+
+function motion(m){
+  const floor=m.status==='floor',r=m.result,V=m.votes||{},my=V[S.role],R=S.session.roll,q=m.queue||[],req=q.filter(x=>!x.ok),lst=q.filter(x=>x.ok),
+    nms=v=>Object.entries(V).filter(([,x])=>x===v).map(([i])=>nm(+i)),busy=q.some(x=>x.id===S.role)||(m.cur&&m.cur.id===S.role),b=(a,l,x,c)=>`<button class="btn sm ${c||''}" data-a="${a}" data-v="${m.id}" ${x||''}>${l}</button>`;
+  const fl=floor?`<div class="g2"><div><h4>Debate clock</h4><p>${m.clockStart?tmr(m.clockStart+m.total*1000):`<b>${mm(m.total)}</b> <span class="mu">not started</span>`} ${isA()?(m.clockStart?b('mstop','Stop','data-s="1"'):b('mstart','Start')):''}</p>
+    <h4>Speaker</h4><p>${m.cur?`<b>${esc(nm(m.cur.id))}</b> (${m.cur.side}) ${m.per?tmr(m.cur.since+m.per*1000):''}`:'<span class="mu">No one speaking</span>'} ${isA()?b('next','Next speaker')+b('endSp','End'):''}</p></div>
+    <div><h4>Speaking list</h4><ol style="margin:0;padding-left:20px">${lst.map(x=>`<li>${esc(nm(x.id))} <span class="chip ${x.side==='for'?'go':''}">${x.side}</span> ${isA()?`<a href="#" data-a="rmq" data-v="${m.id}" data-w="${x.id}">✕</a>`:''}</li>`).join('')||'<li class="mu">empty</li>'}</ol>
+    ${isA()&&req.length?`<h4>Requests</h4>${req.map(x=>`<div>${esc(nm(x.id))} (${x.side}) <a href="#" data-a="okq" data-v="${m.id}" data-w="${x.id}">accept</a> · <a href="#" data-a="rmq" data-v="${m.id}" data-w="${x.id}">✕</a></div>`).join('')}`:''}
+    ${!isA()&&!busy?`<p>${b('speak','Request to speak: For','data-x="for"')}${b('speak','Against','data-x="against"')}</p>`:''}${!isA()&&req.some(x=>x.id===S.role)?'<p class="mu">Your request awaits the chair.</p>':''}</div></div>
+    ${!isA()?`<div class="row">${[['aye','Aye'],['nay','Nay'],['abs','Abstain']].map(([v,l])=>`<button class="btn ${my===v?'gold':''}" data-a="vote" data-v="${m.id}" data-x="${v}">${l}</button>`).join('')}</div><p class="mu">${R[S.role]==='a'?'You are marked absent.':R[S.role]==='p'?'Present only: you may abstain.':'Your name is shown beside your vote.'}</p>`:''}
+    <p><b>Aye (${rom(nms('aye').length)}):</b> ${esc(nms('aye').join(', ')||'—')}<br><b>Nay (${rom(nms('nay').length)}):</b> ${esc(nms('nay').join(', ')||'—')}<br><b>Abstain (${rom(nms('abs').length)}):</b> ${esc(nms('abs').join(', ')||'—')}</p>
+    ${isA()?b('close','Close vote &amp; issue decree','','red'):''}`:'';
+  return`<div class="card"><div class="row"><h3 style="border:0;margin:0" class="sp">${esc(m.title)}</h3><span class="chip ${floor?'go':''}">${ST[m.status]}</span>${isA()?b('delMotion','Delete','','red'):''}</div>
+  <p class="mu">Proposed by <b>${esc(nm(m.by))}</b> · ${hm(m.t)} · total ${mm(m.total)} · ${m.per?m.per+'s':'no limit'} per delegate</p><p>${esc(m.text)}</p>
+  ${isA()&&['pending','parked'].includes(m.status)?b('toFloor','Bring to floor','','gold')+b('reject','Reject','','red'):''}${fl}
+  ${r?`<div class="parch"><h2 style="text-align:center">${r.passed?'LEX — PASSED':'ROGATIO — REJECTED'}</h2><p style="text-align:center;font-size:20px">Ayes ${rom(r.aye)} · Nays ${rom(r.nay)} · Abstentions ${rom(r.abs)}</p>
+  <p class="mu" style="font-size:14px">Aye: ${esc(r.names.aye.join(', ')||'—')}<br>Nay: ${esc(r.names.nay.join(', ')||'—')}<br>Abstained: ${esc(r.names.abs.join(', ')||'—')}</p>
+  ${r.roll?`<p class="mu" style="font-size:14px">Roll at closing: present &amp; voting ${rom(r.roll.pv)}, present ${rom(r.roll.p)}, absent ${rom(r.roll.a)}</p>`:''}<p style="text-align:center;font-style:italic">S.P.Q.R.</p></div>`:''}</div>`}
+
+function senate(){
+  const f=isA()?'motion':'propose';
+  const ctl=isA()?`<div class="card row"><span class="sp">Motions are <b>${S.accepting?'being accepted':'closed — pending motions were parked'}</b></span><button class="btn ${S.accepting?'red':'gold'}" data-a="toggle">${S.accepting?'Stop accepting &amp; park pending':'Resume accepting'}</button></div>`:'';
+  const form=`<form class="card" data-f="${f}"><h3>${isA()?'Lay a motion on the floor':'Propose a motion'}</h3>${isA()||S.accepting?`<label>Title</label><input name="title" required><label>Text</label><textarea name="text" rows="3"></textarea>
+  <div class="g2"><div><label>Total debate time (min)</label><input type="number" name="total" min="0" value="10"></div><div><label>Per delegate (sec)</label><input type="number" name="per" min="0" value="60"></div></div><p></p><button class="btn gold">${isA()?'Open':'Submit'}</button>`:'<p class="mu">The chair is not accepting motions.</p>'}</form>`;
+  return ctl+form+(S.motions.map(motion).join('')||'<div class="card"><p class="mu">No motions yet.</p></div>')}
+
+function admin(){
+  const sub={chars:achars,post:apost,roll:aroll,set:aset}[AT]();
+  return`<div class="tabs2">${[['chars','Characters'],['post','Broadcasts'],['roll','Roll call'],['set','Settings']].map(([k,l])=>`<button class="btn sm ${AT===k?'on':''}" data-a="at" data-v="${k}">${l}</button>`).join('')}</div>${sub}`}
+function achars(){
+  const c=S.chars.find(c=>c.id==SEL)||S.chars[0];if(!c)return'';
+  return`<div class="grid"><form class="card" data-f="char"><h3>Edit senator</h3><select data-a="sel">${S.chars.map(x=>`<option value="${x.id}" ${x.id==c.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
+  <input type="hidden" name="id" value="${c.id}"><label>Name</label><input name="name" value="${esc(c.name)}"><label>Title</label><input name="title" value="${esc(c.title)}">
+  <label>Faction</label><select name="faction">${['Optimates','Populares','Neutral'].map(f=>`<option ${f===c.faction?'selected':''}>${f}</option>`).join('')}</select>
+  <label>Upload portrait</label><input type="file" accept="image/*" data-a="up"><label>Portrait image URL</label><input name="img" value="${esc(c.img)}"><label>Access token</label><input name="token" value="${esc(c.token)}">
+  <label>Biography</label><textarea name="bio" rows="4">${esc(c.bio)}</textarea><label>Attributes (0–100)</label>
+  <div class="g2">${S.statNames.map(k=>`<div><small>${k}</small><input type="number" min="0" max="100" name="s:${k}" value="${c.stats[k]}"></div>`).join('')}</div>
+  <p class="row"><button class="btn gold">Save</button><button type="button" class="btn red" data-a="delChar" data-v="${c.id}">Delete</button></p></form>
+  <div><form class="card" data-f="addChar"><h3>Add senator</h3><input name="name" placeholder="Name" required><label>Faction</label><select name="faction"><option>Optimates</option><option>Populares</option><option>Neutral</option></select><p></p><button class="btn">Add</button></form>
+  <div class="card"><h3>Access tokens</h3><div style="max-height:50vh;overflow:auto;font-size:15px">${S.chars.map(x=>`<div class="row" style="justify-content:space-between;gap:6px"><span>${esc(x.name)}</span><code>${esc(x.token)}</code></div>`).join('')}</div>
+  <p><button class="btn red sm" data-a="newTokens">Regenerate all tokens</button></p></div></div></div>`}
+function apost(){
+  const o='<option value="all" selected>Everyone</option><option value="f:Optimates">Optimates only</option><option value="f:Populares">Populares only</option><option value="f:Neutral">Neutral only</option>'+S.chars.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  return`<div class="grid"><form class="card" data-f="post"><h3>Broadcast / dispatch</h3><label>Recipients</label><select name="to" multiple size="6">${o}</select>
+  <label>Headline</label><input name="title" required><label>Text</label><textarea name="body" rows="5"></textarea>
+  <label><input type="checkbox" name="urgent" style="width:auto"> Urgent — pop up on their screens</label><label><input type="checkbox" name="conf" style="width:auto"> Confidential (mark as secret to that side)</label><p></p><button class="btn gold">Publish</button></form>
+  <div class="card"><h3>Acta Diurna</h3>${S.feed.map(f=>feedItem(f,1)).join('')}</div></div>`}
+function aroll(){const R=S.session.roll;return`<div class="card"><h3>${esc(S.session.name)} — roll call</h3>
+<p class="row"><button class="btn sm" data-a="rollAll" data-x="pv">All present &amp; voting</button><button class="btn sm" data-a="rollAll" data-x="a">All absent</button><button class="btn sm gold" data-a="report">Download session report</button></p>
+${S.chars.map(c=>`<div class="item row"><span class="sp">${esc(c.name)} <span class="chip ${c.faction}">${c.faction}</span></span>${[['pv','Present & voting'],['p','Present'],['a','Absent']].map(([k,l])=>`<button class="btn sm ${R[c.id]===k?'gold':''}" data-a="roll" data-w="${c.id}" data-x="${k}">${l}</button>`).join('')}</div>`).join('')}</div>
+<form class="card" data-f="newSession"><h3>New session</h3><input name="name" placeholder="Session name"><p class="mu">Downloads the current session's report first, then clears the roll call and reopens motions.</p><button class="btn red">Start new session</button></form>`}
+function aset(){return`<form class="card" data-f="settings" style="max-width:640px"><h3>Settings</h3><label>Simulation clock</label><input name="clock" value="${esc(S.clock)}">
+  <label>HistoAtlas URL</label><input name="atlas" value="${esc(S.atlas)}"><p class="row"><button type="button" class="btn sm" data-a="atl" data-v="https://histoatlas.org">histoatlas.org</button><button type="button" class="btn sm" data-a="atl" data-v="https://histoatlas.nasko.tech">histoatlas.nasko.tech</button></p>
+  <label>Site title</label><input name="title" value="${esc(S.title)}"><label>Admin password</label><input name="admin" value="${esc(S.admin)}"><p></p>
+  <div class="row"><button class="btn gold">Save</button><button type="button" class="btn sm" data-a="export">Export JSON</button><button type="button" class="btn sm" data-a="reseed">Reseed attributes</button><button type="button" class="btn red sm" data-a="resetAll">Wipe feed, messages &amp; motions</button></div></form>
+<div class="card" style="max-width:640px"><h3>Backup &amp; cleanup</h3><p class="mu">The server also saves an automatic copy every hour (and before any deletion) in the <code>backups</code> folder.</p>
+<label>Restore from an exported JSON</label><input type="file" accept=".json,application/json" data-a="imp"><p></p>
+<div class="row">${[['msgs','All dispatches'],['feed','Acta Diurna'],['closed','Closed &amp; rejected motions'],['archive','Old session archive']].map(([k,l])=>`<button class="btn red sm" data-a="purge" data-x="${k}">Delete: ${l}</button>`).join('')}</div></div>`}
+
+addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b||['SELECT','INPUT'].includes(b.tagName))return;e.preventDefault();const a=b.dataset.a,v=b.dataset.v;
+  if(a==='tab'){T=v;VIEW=null;render()}else if(a==='at'){AT=v;render()}else if(a==='logout')logout();
+  else if(a==='view'){VIEW=v||null;T='dossier';render();scrollTo(0,0)}
+  else if(a==='compose'){window.TO=v;T='msgs';render()}
+  else if(a==='dismiss'){localStorage.seen=v;$('#ov').classList.remove('on');alerts()}
+  else if(a==='vote')act({type:'vote',id:v,v:b.dataset.x});
+  else if(a==='close'){if(confirm('Close this vote and issue the decree?'))act({type:'close',id:v,urgent:true})}
+  else if(a==='delFeed')act({type:'delFeed',id:v});
+  else if(a==='delChar'){if(confirm('Delete this senator?'))act({type:'delChar',id:v})}
+  else if(a==='newTokens'){if(confirm('New tokens for everyone? All sessions are logged out.'))act({type:'newTokens'})}
+  else if(a==='resetAll'){if(confirm('Wipe all feed, messages and motions?'))act({type:'resetAll'})}
+  else if(a==='th'){TH=v||null;render()}
+  else if(a==='delThread'){if(confirm('Delete this whole conversation?')){TH=null;act({type:'delMsgs',ids:v.split(',').map(Number)})}}
+  else if(a==='delMotion'){if(confirm('Delete this motion permanently?'))act({type:'delMotion',id:v})}
+  else if(a==='purge'){if(confirm('Delete this data permanently? (A safety copy goes to the backups folder.)'))act({type:'purge',what:b.dataset.x})}
+  else if(SIMPLE[a])act({type:SIMPLE[a]===1?a:SIMPLE[a],id:v,who:b.dataset.w,side:b.dataset.x,v:b.dataset.x,stop:b.dataset.s})
+  else if(a==='report')dl();
+  else if(a==='nudge')act({type:'nudge',days:+v});
+  else if(a==='reseed'){if(confirm('Overwrite ALL attributes with fresh starting values?'))act({type:'reseed'})}
+  else if(a==='atl')document.querySelector('[name=atlas]').value=v;
+  else if(a==='export'){const r=await fetch('/api/export',{headers:{'x-auth':tok}}),u=URL.createObjectURL(await r.blob()),l=document.createElement('a');l.href=u;l.download='senate-export.json';l.click()}
+});
+addEventListener('change',e=>{
+  if(e.target.dataset.a==='imp'&&e.target.files[0]){const f=e.target.files[0];if(!confirm('Replace ALL current data with this backup? A safety copy is kept in the backups folder.')){e.target.value='';return}
+    f.text().then(async t=>{const r=await fetch('/api/import',{method:'POST',headers:{'x-auth':tok,'content-type':'application/json'},body:t});alert(r.ok?'Backup restored.':'Import failed — not a valid export.');load()})}
+  if(e.target.dataset.a==='up'&&e.target.files[0]){const im=new Image();im.onload=()=>{const z=160,k=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=z;
+    c.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,z,z);e.target.form.img.value=c.toDataURL('image/jpeg',.8)};im.src=URL.createObjectURL(e.target.files[0])}if(e.target.dataset.a==='sel'){SEL=+e.target.value;pend=0;render()}});
+addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,t=f.dataset.f,d=new FormData(f),o={type:t};
+  for(const k of new Set(d.keys())){const all=d.getAll(k);o[k]=k==='to'?(all.includes('all')||!all.length?'all':all):all[0]}
+  if(t==='login'){const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:o.id,token:o.token})}),j=await r.json();
+    if(!r.ok)return $('#le').textContent=j.error;tok=j.token;localStorage.auth=tok;localStorage.removeItem('seen');return start()}
+  if(t==='char'){o.stats={};for(const k in o)if(k.startsWith('s:')){o.stats[k.slice(2)]=o[k];delete o[k]}}
+  if(t==='post'){o.urgent=d.has('urgent');o.conf=d.has('conf')}
+  if(t==='newSession'){if(!confirm('Download the report and start a new session?'))return;await dl()}
+  document.activeElement.blur?.();pend=0;
+  await act(o);if(t==='msg'){window.TO=null;T='msgs'}if(t==='motion'){T='senate'}f.reset?.();render();
+});
+start();
+</script></body></html>

@@ -1,0 +1,1 @@
+{"name":"yealmun-senate","version":"1.0.0","description":"YEALMUN'26 Roman Senate simulation (zero dependencies)","main":"server.js","scripts":{"start":"node server.js"}}
